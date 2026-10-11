@@ -3,6 +3,8 @@
 
 #include <QDateTime>
 
+#include <algorithm>
+
 QByteArray StringUtil::toByteArray(const QString &value)
 {
     QByteArray result;
@@ -31,6 +33,10 @@ QString StringUtil::toString(double value, int precision, bool forcePadding)
 
     if(result.endsWith('.')) {
         result = trimEnd(result, { '.' });
+    }
+
+    if(result.startsWith('-') == true && std::none_of(result.constBegin(), result.constEnd(), [](QChar c) { return c >= '1' && c <= '9'; })) {
+        result.remove(0, 1);
     }
     return result;
 }

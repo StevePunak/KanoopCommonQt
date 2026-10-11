@@ -57,9 +57,10 @@ public:
     /**
      * @brief Convert a double to a string, trimming trailing zeros.
      * @param value Double to convert
-     * @param precision Maximum number of decimal places
+     * @param precision Maximum number of decimal places, or QLocale::FloatingPointShortest for the
+     *        fewest digits that read back as the same double
      * @param forcePadding When true, retain trailing zeros to the full precision
-     * @return Formatted string
+     * @return Formatted string; a value that rounds to zero carries no minus sign
      */
     static QString toString(double value, int precision = 6, bool forcePadding = false);
     /**
