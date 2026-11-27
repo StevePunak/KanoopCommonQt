@@ -171,9 +171,9 @@ public:
     /**
      * @brief Return a MIME type string for the given entity type.
      * @param type Entity type integer
-     * @return MIME type string of the form "application-epcpower/<name>"
+     * @return MIME type string of the form "application-kanoop/<name>"
      */
-    static QString getMimeTypeString(int type) { return QString("application-epcpower/%1").arg(getTypeString(type)); }
+    static QString getMimeTypeString(int type) { return QString("application-kanoop/%1").arg(getTypeString(type)); }
 
 private:
     /** @brief Resolve and cache the icon ID from the registered type registry. */
