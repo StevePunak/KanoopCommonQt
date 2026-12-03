@@ -42,6 +42,16 @@ if (DEFINED $ENV{KYBER_OUTPUT_PREFIX})
     set(KANOOP_INSTALL_PREFIX "$ENV{KYBER_OUTPUT_PREFIX}/")
 endif()
 
+# ⚠ Relative destinations follow the prefix given at install time (cmake --install --prefix, CPack,
+# an AppDir). Only a staging prefix makes them absolute.
+if(KANOOP_INSTALL_PREFIX)
+    set(KANOOP_LIBRARY_DESTINATION "${KANOOP_INSTALL_PREFIX}${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_LIBDIR}")
+    set(KANOOP_INCLUDE_DESTINATION "${KANOOP_INSTALL_PREFIX}${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_INCLUDEDIR}")
+else()
+    set(KANOOP_LIBRARY_DESTINATION "${CMAKE_INSTALL_LIBDIR}")
+    set(KANOOP_INCLUDE_DESTINATION "${CMAKE_INSTALL_INCLUDEDIR}")
+endif()
+
 # Suppress Qt's metatype JSON generation. Nothing in this project consumes it
 # (no QML / qmltyperegistrar), and `moc --collect-json` fails on a clean build
 # for the path-prefixed manually-included moc files this library uses (split
@@ -55,9 +65,9 @@ qt_finalize_target(${PROJ})
 
 install(TARGETS ${PROJ}
         RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}" COMPONENT Runtime
-        LIBRARY DESTINATION "${KANOOP_INSTALL_PREFIX}${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_LIBDIR}" COMPONENT Runtime
+        LIBRARY DESTINATION "${KANOOP_LIBRARY_DESTINATION}" COMPONENT Runtime
         ARCHIVE DESTINATION "${CMAKE_INSTALL_LIBDIR}" COMPONENT Development)
-install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/include/Kanoop" DESTINATION "${KANOOP_INSTALL_PREFIX}${CMAKE_INSTALL_PREFIX}/${CMAKE_INSTALL_INCLUDEDIR}" COMPONENT Development FILES_MATCHING PATTERN "*.h")
+install(DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}/include/Kanoop" DESTINATION "${KANOOP_INCLUDE_DESTINATION}" COMPONENT Development FILES_MATCHING PATTERN "*.h")
 
 option(BUILD_TESTING "Build unit tests" ON)
 if(BUILD_TESTING)
