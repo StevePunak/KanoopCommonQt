@@ -10,6 +10,13 @@ Foundational Qt utility library providing date/time, string, geometry, network, 
 - Qt 6.7.0+ (Network, Xml)
 - CMake 3.16+
 
+## Development shell
+
+`nix develop` gives the toolchain: CMake, Ninja, mold, GCC, and Qt 6 with every module the
+lta-qt-mains tree uses, Mqtt and SerialBus included. Every lta-qt-mains project has the same
+shell, so the one in any project builds the whole superproject. nixpkgs is locked to the
+revision the LTA NixOS images use, so the shell's Qt is the devices' Qt.
+
 ## Building
 
 KanoopCommonQt is typically built as part of the [meta-qt-mains](https://github.com/epcpower/meta-qt-mains) superproject. To build standalone:
