@@ -56,6 +56,10 @@
               qtwayland
             ]
           );
+          # The same prompt as tachi's shell, to tell it from a normal one.
+          shellHook = ''
+            export PS1="\[\e[1;32m\]NixShell> \[\e[0m\]\w \$ "
+          '';
         };
       });
     };
